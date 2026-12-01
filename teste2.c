@@ -172,14 +172,44 @@ void listar_esportes(lista_nodo *init) {
 
 
 // Consulta um esporte e sua quantidade de atletas.
-void consulta_esporte(lista_nodo *init, char esporte[]) {
+void consulta_esporte(lista_nodo *init) {
 
-    lista_nodo *aux = busca_esporte(init, esporte);
-
-    if(aux == NULL) {
+    if(init == NULL) {
+        printf("\nNenhum esporte cadastrado!\n");
         return;
     }
 
+    lista_nodo *aux = init;
+    int opcao;
+    int contador = 1;
+
+    // Exibe os esportes cadastrados.
+    printf("\n===== ESPORTES CADASTRADOS =====\n");
+
+    while(aux != NULL) {
+        printf("%d - %s\n", contador, aux->nome);
+        contador++;
+        aux = aux->prox;
+    }
+
+    // Solicita a escolha do usuário.
+    printf("\nEscolha o numero do esporte: ");
+    scanf("%d", &opcao);
+
+    // Verifica se a opção é válida.
+    if(opcao < 1 || opcao >= contador) {
+        printf("\nOpcao invalida!\n");
+        return;
+    }
+
+    // Localiza o esporte escolhido.
+    aux = init;
+
+    for(int i = 1; i < opcao; i++) {
+        aux = aux->prox;
+    }
+
+    // Conta e exibe a quantidade de atletas.
     int total = contar_atletas_arvore(aux->atleta);
 
     printf("\nEsporte: %s\n", aux->nome);
@@ -187,20 +217,45 @@ void consulta_esporte(lista_nodo *init, char esporte[]) {
 }
 
 
-// Remove um esporte e todos os seus atletas.
-void remove_esporte(lista_nodo **init, char esporte[]) {
+// Remove um esporte escolhido pelo usuario.
+void remove_esporte(lista_nodo **init) {
+
+    if(*init == NULL) {
+        printf("\nNenhum esporte cadastrado!\n");
+        return;
+    }
 
     lista_nodo *aux = *init;
     lista_nodo *ant = NULL;
 
-    while(aux != NULL && strcmp(aux->nome, esporte) != 0) {
-        ant = aux;
+    int opcao;
+    int contador = 1;
+
+    // Exibe os esportes cadastrados.
+    printf("\n===== ESPORTES CADASTRADOS =====\n");
+
+    while(aux != NULL) {
+        printf("%d - %s\n", contador, aux->nome);
+        contador++;
         aux = aux->prox;
     }
 
-    if(aux == NULL) {
-        printf("\nEsporte nao encontrado!\n");
+    // Solicita a escolha do usuario.
+    printf("\nEscolha o numero do esporte que deseja remover: ");
+    scanf("%d", &opcao);
+
+    // Verifica se a opcao e valida.
+    if(opcao < 1 || opcao >= contador) {
+        printf("\nOpcao invalida!\n");
         return;
+    }
+
+    // Localiza o esporte escolhido.
+    aux = *init;
+
+    for(int i = 1; i < opcao; i++) {
+        ant = aux;
+        aux = aux->prox;
     }
 
     // Libera todos os atletas do esporte.
@@ -217,7 +272,6 @@ void remove_esporte(lista_nodo **init, char esporte[]) {
 
     printf("\nEsporte removido com sucesso!\n");
 }
-
 
 /*
  * ATLETAS
@@ -756,27 +810,17 @@ int main() {
                 break;
 
 
-            case 3:
+           case 3:
 
-                printf("\nNome do Esporte: ");
-
-                scanf("%49s", nome_esporte);
-
-                consulta_esporte(esportes, nome_esporte);
+                consulta_esporte(esportes);
 
                 break;
-
 
             case 4:
 
-                printf("\nNome do Esporte: ");
-
-                scanf("%49s", nome_esporte);
-
-                remove_esporte(&esportes, nome_esporte);
+                remove_esporte(&esportes);
 
                 break;
-
 
             case 6:
 
